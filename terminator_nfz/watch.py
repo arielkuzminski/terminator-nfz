@@ -7,6 +7,8 @@ from collections import Counter
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import requests
+
 from . import config
 from .clinic import ClinicError, select_doctors
 from .client import fetch_clinic, fetch_tile, make_session
@@ -38,6 +40,17 @@ def format_slots(found, now, title):
     return "\n".join(lines).strip()
 
 
+def describe_error(exc):
+    """Krótki opis błędu dla człowieka. Pełna treść wyjątku (z adresem strony) idzie tylko do logu."""
+    if isinstance(exc, requests.exceptions.Timeout):
+        return "strona nie odpowiedziała na czas"
+    if isinstance(exc, requests.exceptions.ConnectionError):
+        return "brak połączenia ze stroną"
+    if isinstance(exc, requests.exceptions.HTTPError) and exc.response is not None:
+        return f"strona zwróciła błąd {exc.response.status_code}"
+    return "nieoczekiwany błąd"
+
+
 def update_health(state, problems, send):
     """Ostrzeżenie po FAIL_ALERT_ROUNDS nieudanych rundach z rzędu i jedna wiadomość po powrocie do normy."""
     if problems:
@@ -65,7 +78,8 @@ def run_round(doctors, fetch, state, send, now, kinds, title, problems=(), log=l
         try:
             status = parse_tile(fetch(doctor), kinds=kinds)
         except Exception as exc:  # błąd sieci/HTTP liczymy jako nieudane sprawdzenie
-            problems.append(f"{doctor.name}: {exc}")
+            problems.append(f"{doctor.name}: {describe_error(exc)}")
+            log(f"  {doctor.name}: {exc!r}")
             states["ERROR"] += 1
             continue
         states[status.state] += 1
@@ -137,7 +151,7 @@ def watch(cfg, state_path, send, minutes=None, once=False, verbose=False, out=No
         raise
     except Exception as exc:  # strona placówki chwilowo niedostępna
         out(f"Nie udało się pobrać strony placówki: {exc}")
-        if update_health(state, [f"Strona placówki niedostępna: {exc}"], send):
+        if update_health(state, [f"Strona placówki niedostępna: {describe_error(exc)}"], send):
             state.save(state_path, now_local())
         return 1
 

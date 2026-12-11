@@ -2,10 +2,11 @@ from datetime import datetime
 from pathlib import Path
 
 import pytest
+import requests
 
 from terminator_nfz.clinic import Doctor
 from terminator_nfz.state import State
-from terminator_nfz.watch import run_round
+from terminator_nfz.watch import describe_error, run_round
 
 FIXTURES = Path(__file__).parent / "fixtures"
 FREE_HTML = (FIXTURES / "tile_free_nfz.html").read_text(encoding="utf-8")
@@ -106,6 +107,39 @@ def test_failure_alert_after_three_rounds_and_recovery(broken):
     round_(fetcher({"1": FULL_HTML, "2": FULL_HTML}), state, out)
     assert len(out.messages) == 2
     assert state.fail_streak == 0
+
+
+def test_timeout_is_described_without_url_or_library_details():
+    url = "https://lekarzebezkolejki.pl/placowka/pobierzKafelWizytowkiAjax?idZasobu=179109"
+    exc = requests.exceptions.ConnectTimeout(f"HTTPSConnectionPool(host='lekarzebezkolejki.pl', port=443): Max retries exceeded with url: {url}")
+    state, out = State(), Outbox()
+    bad = fetcher({"1": exc, "2": FULL_HTML})
+    for _ in range(3):
+        round_(bad, state, out)
+
+    assert len(out.messages) == 1
+    assert "Anna Testowa: strona nie odpowiedziała na czas" in out.messages[0]
+    assert "lekarzebezkolejki" not in out.messages[0]
+    assert "idZasobu" not in out.messages[0]
+    assert "HTTPS" not in out.messages[0]
+
+
+@pytest.mark.parametrize(
+    ("exc", "expected"),
+    [
+        (requests.exceptions.ReadTimeout("x"), "strona nie odpowiedziała na czas"),
+        (requests.exceptions.ConnectionError("x"), "brak połączenia ze stroną"),
+        (RuntimeError("cokolwiek"), "nieoczekiwany błąd"),
+    ],
+)
+def test_describe_error(exc, expected):
+    assert describe_error(exc) == expected
+
+
+def test_describe_http_error_includes_status():
+    resp = requests.Response()
+    resp.status_code = 503
+    assert describe_error(requests.exceptions.HTTPError("503", response=resp)) == "strona zwróciła błąd 503"
 
 
 def test_extra_problems_count_as_failure():
