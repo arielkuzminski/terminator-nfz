@@ -1,0 +1,36 @@
+# Szukanie specjalisty w regionie: terminator-nfz search-watch
+# Najprościej utworzyć ten plik poleceniem: terminator-nfz search --spec ortopeda --province pomorskie --city Gdańsk --save
+
+# Specjalność z listy (terminator-nfz search --list-specs) albo własna nazwa.
+spec = "ortopeda"
+# Własny fragment nazwy świadczenia NFZ zamiast tego z listy (podpowiedzi: --list-benefits). Puste = z listy.
+benefit = ""
+
+# --- Kolejki NFZ (oficjalne API, prognoza czasu oczekiwania)
+# Województwo: nazwa albo kod NFZ 01–16. Puste = bez kolejek NFZ.
+province = "pomorskie"
+# Powiat (np. "gdański", miasto na prawach powiatu: "Gdańsk"). Puste = całe województwo.
+county = ""
+# Miasto: filtruje kolejki NFZ i jest środkiem wyszukiwania online. Puste = całe województwo.
+locality = "Gdańsk"
+# Skierowanie pilne (przypadek pilny w NFZ, „Mam skierowanie pilne” online).
+urgent = false
+# Dla kogo: "all", "adults" albo "children".
+age = "all"
+# Powiadom o każdej nowej lub skróconej kolejce do tylu dni. 0 = o kolejce krótszej od dotychczas najkrótszej.
+max_days = 0
+# Co ile minut pytać API NFZ (minimum 30).
+nfz_interval_minutes = 60
+
+# --- Wolne terminy online (lekarzebezkolejki.pl, konkretne godziny)
+online_search = true
+# Adres wyszukiwania, gdy samo miasto nie wystarcza, np. "https://lekarzebezkolejki.pl/ortopeda/augustow-4".
+lbk_city = ""
+lbk_radius_km = 25
+# Co ile sekund sprawdzać (minimum 60).
+lbk_interval_seconds = 180
+# Także wizyty kontrolne NFZ (domyślnie tylko pierwsze, na skierowanie).
+include_followups = false
+
+# Okienkowa wersja: po starcie programu wznów pilnowanie regionu.
+active = true

@@ -29,6 +29,14 @@ def state_path():
     return data_dir() / "state.json"
 
 
+def search_config_path():
+    return data_dir() / "search.toml"
+
+
+def search_state_path():
+    return data_dir() / "search_state.json"
+
+
 def env_path():
     return data_dir() / ".env"
 
