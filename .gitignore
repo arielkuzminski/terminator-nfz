@@ -2,6 +2,8 @@
 .env
 config.toml
 state.json
+search.toml
+search_state.json
 logs/
 
 # Python

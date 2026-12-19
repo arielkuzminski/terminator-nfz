@@ -22,7 +22,7 @@ jobs:
             file: terminator-nfz-linux-x64
           - os: ubuntu-22.04-arm
             file: terminator-nfz-linux-arm64
-          - os: macos-14
+          - os: macos-latest  # obraz ARM (Apple Silicon); stare etykiety, np. macos-14, GitHub wycofuje
             file: terminator-nfz-macos-arm64
           - os: windows-latest
             file: terminator-nfz.exe

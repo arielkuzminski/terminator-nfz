@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "context": "https://apinfz.nfz.gov.pl/app-itl-api-pcus/schemas/#county",
+  "count": 23,
+  "title": "county",
+  "page": 1,
+  "url": null,
+  "limit": 25,
+  "provider": "Narodowy Fundusz Zdrowia",
+  "date-published": "2026-12-19T16:14:03+00:00",
+  "date-modified": "2026-12-19T16:14:03+00:00",
+  "description": "Zasób zwraca nazwy powiatów miejsc udzielania świadczeń zdrowotnych wybranych z bazy danych z nazwami powiatów, które zawierają pozycje dostarczane przez podmioty świadczące opiekę zdrowotną. Lista powiatów jest wynikiem wyszukiwania według przekazanych parametrów.",
+  "keywords": "powiat, powiaty, powiat miejsca udzielania  świadczeń, adres",
+  "language": "PL",
+  "content-type": "application/json; charset=utf-8",
+  "is-part-of": "Słowniki",
+  "message": {
+   "type": null,
+   "content": ""
+  }
+ },
+ "links": {
+  "first": "/dictionaries/counties?page=1&limit=25&format=json",
+  "prev": null,
+  "self": "/dictionaries/counties?page=1&limit=25&format=json",
+  "next": null,
+  "last": "/dictionaries/counties?page=1&limit=25&format=json"
+ },
+ "data": [
+  {
+   "name": "BOCHEŃSKI",
+   "province": "06"
+  },
+  {
+   "name": "BRZESKI",
+   "province": "06"
+  },
+  {
+   "name": "CHRZANOWSKI",
+   "province": "06"
+  },
+  {
+   "name": "DĄBROWSKI",
+   "province": "06"
+  },
+  {
+   "name": "GORLICKI",
+   "province": "06"
+  },
+  {
+   "name": "KRAKOWSKI",
+   "province": "06"
+  },
+  {
+   "name": "KRAKÓW",
+   "province": "06"
+  },
+  {
+   "name": "LIMANOWSKI",
+   "province": "06"
+  },
+  {
+   "name": "MIECHOWSKI",
+   "province": "06"
+  },
+  {
+   "name": "MYŚLENICKI",
+   "province": "06"
+  },
+  {
+   "name": "NOWOSĄDECKI",
+   "province": "06"
+  },
+  {
+   "name": "NOWOTARSKI",
+   "province": "06"
+  },
+  {
+   "name": "NOWY SĄCZ",
+   "province": "06"
+  },
+  {
+   "name": "OLKUSKI",
+   "province": "06"
+  },
+  {
+   "name": "OŚWIĘCIMSKI",
+   "province": "06"
+  },
+  {
+   "name": "PROSZOWICKI",
+   "province": "06"
+  },
+  {
+   "name": "SUSKI",
+   "province": "06"
+  },
+  {
+   "name": "TARNOWSKI",
+   "province": "06"
+  },
+  {
+   "name": "TARNÓW",
+   "province": "06"
+  },
+  {
+   "name": "TATRZAŃSKI",
+   "province": "06"
+  },
+  {
+   "name": "WADOWICKI",
+   "province": "06"
+  },
+  {
+   "name": "WARSZAWA",
+   "province": "06"
+  },
+  {
+   "name": "WIELICKI",
+   "province": "06"
+  }
+ ]
+}
